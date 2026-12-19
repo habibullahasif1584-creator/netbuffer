@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NetBuffer — Pre-Trade Net-TP & Daily Buffer Lock</title>
+  <meta name="description" content="Client-side Net-TP and daily drawdown buffer calculator for prop traders. Factor in round-trip commissions and spread before you execute." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://netbuffer.app/" />
+  <meta property="og:title" content="NetBuffer — Pre-Trade Net-TP & Daily Buffer Lock" />
+  <meta property="og:description" content="See your real take-profit after commission and spread, and lock out trades that breach your daily prop buffer." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NetBuffer — Pre-Trade Net-TP & Daily Buffer Lock" />
+  <meta name="twitter:description" content="Client-side Net-TP and daily drawdown buffer calculator for prop traders." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -25,7 +33,7 @@
       --accent: #E2E8F0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -128,6 +136,11 @@
       color: var(--text);
     }
 
+    .session-badge.closed {
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+    }
+
     .dot {
       width: 6px;
       height: 6px;
@@ -136,6 +149,7 @@
     }
 
     .dot.active { background: var(--pass); }
+    .dot.closed { background: var(--warn); }
 
     /* Main Grid */
     .container {
@@ -171,6 +185,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reset-btn {
+      background: var(--input);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 150ms, border-color 150ms;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: #475569;
     }
 
     .grid-2 {
@@ -500,12 +538,15 @@
     <section class="panel">
       <div class="panel-title">
         <span>Trade Parameters</span>
-        <span class="mono" style="font-size:11px;">Read-Only · Zero MT5 API</span>
+        <div class="panel-actions">
+          <span class="mono" style="font-size:11px;">Read-Only · Zero MT5 API</span>
+          <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+        </div>
       </div>
 
       <div class="dir-toggle">
-        <button class="dir-btn active long" id="btnLong">BUY / LONG</button>
-        <button class="dir-btn short" id="btnShort">SELL / SHORT</button>
+        <button type="button" class="dir-btn active long" id="btnLong">BUY / LONG</button>
+        <button type="button" class="dir-btn short" id="btnShort">SELL / SHORT</button>
       </div>
 
       <div class="grid-2">
@@ -601,7 +642,7 @@
         </div>
         <div class="tp-row">
           <div class="tp-price mono" id="netTpPrice">1.08708</div>
-          <button class="copy-btn" id="copyBtn">Copy TP</button>
+          <button type="button" class="copy-btn" id="copyBtn">Copy TP</button>
         </div>
         <div class="tp-meta mono">
           <span>Gross Target: <strong id="grossTarget">$205.00</strong></span>
@@ -662,35 +703,62 @@
     };
 
     let direction = 'long';
+    let activePreset = 'fundingpips';
 
     const el = (id) => document.getElementById(id);
+
+    function applyPreset(key) {
+      activePreset = key;
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.preset === key);
+      });
+      const p = PRESETS[key] || PRESETS.fundingpips;
+      el('presetLabel').textContent = p.label;
+      el('comm').value = p.comm.toFixed(2);
+      el('dailyLimit').value = p.dailyLimit;
+      el('spreadPips').value = p.spread;
+    }
+
+    function setDirection(dir) {
+      direction = dir;
+      el('btnLong').classList.toggle('active', dir === 'long');
+      el('btnShort').classList.toggle('active', dir === 'short');
+    }
+
+    function resetInputs() {
+      const pairKey = el('pair').value;
+      const def = PAIR_DEFAULTS[pairKey] || PAIR_DEFAULTS.EURUSD;
+      setDirection('long');
+      applyPreset(activePreset);
+      el('entry').value = def.entry;
+      el('entry').step = def.step;
+      el('sl').value = def.sl;
+      el('sl').step = def.step;
+      el('lots').value = '1.00';
+      el('rr').value = '2';
+      el('closedPnl').value = '0';
+      calculate();
+    }
 
     // Preset Tabs
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const p = PRESETS[btn.dataset.preset];
-        el('presetLabel').textContent = p.label;
-        el('comm').value = p.comm.toFixed(2);
-        el('dailyLimit').value = p.dailyLimit;
-        el('spreadPips').value = p.spread;
+        applyPreset(btn.dataset.preset);
         calculate();
       });
     });
 
+    // Reset Button
+    el('resetBtn').addEventListener('click', resetInputs);
+
     // Direction Toggle
     el('btnLong').addEventListener('click', () => {
-      direction = 'long';
-      el('btnLong').classList.add('active');
-      el('btnShort').classList.remove('active');
+      setDirection('long');
       calculate();
     });
 
     el('btnShort').addEventListener('click', () => {
-      direction = 'short';
-      el('btnShort').classList.add('active');
-      el('btnLong').classList.remove('active');
+      setDirection('short');
       calculate();
     });
 
@@ -804,7 +872,16 @@
       el('mSpread').textContent = `${spreadPips.toFixed(1)} pips`;
     }
 
-    // Live UTC & UK (GMT/BST) Session Clock
+    // Live UTC & UK (GMT/BST) Session Clock + FX Weekend Status
+    function isFxMarketClosed(now) {
+      const day = now.getUTCDay(); // 0 = Sun, 5 = Fri, 6 = Sat
+      const hour = now.getUTCHours();
+      if (day === 6) return true;
+      if (day === 5 && hour >= 22) return true;
+      if (day === 0 && hour < 22) return true;
+      return false;
+    }
+
     function updateClock() {
       const now = new Date();
       const utcStr = now.toLocaleTimeString('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit' });
@@ -813,24 +890,12 @@
       el('ukClock').textContent = `${ukStr} UK`;
 
       const utcHour = now.getUTCHours();
+      const badge = el('sessionBadge');
       const dot = el('sessionDot');
       const txt = el('sessionText');
 
-      if (utcHour >= 7 && utcHour < 16) {
-        dot.classList.add('active');
-        txt.textContent = utcHour >= 12 ? 'London / NY Overlap' : 'London Active';
-      } else if (utcHour >= 0 && utcHour < 7) {
-        dot.classList.add('active');
-        txt.textContent = 'Asia Session';
-      } else {
-        dot.classList.remove('active');
-        txt.textContent = 'Off-Hours';
-      }
-    }
+      dot.classList.remove('active', 'closed');
+      badge.classList.remove('closed');
 
-    updateClock();
-    setInterval(updateClock, 15000);
-    calculate();
-  </script>
-</body>
-</html>
+      if (isFxMarketClosed(now)) {
+        dot.classList.add('closed');
