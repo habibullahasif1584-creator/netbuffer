@@ -899,3 +899,14 @@
 
       if (isFxMarketClosed(now)) {
         dot.classList.add('closed');
+badge.classList.add('closed');
+      txt.textContent = 'Market Closed';
+      return;
+    }
+    txt.textContent = utcHour >= 13 && utcHour < 21 ? 'NY Session' : utcHour >= 7 ? 'London Session' : 'Asia Session';
+    dot.classList.add('active');
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
