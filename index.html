@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NetBuffer — Universal Pre-Trade Survival & Friction Engine</title>
+  <title>NetBuffer — Pre-Trade Survival & Friction Engine</title>
   <style>
     :root {
       --bg: #090c12;
@@ -17,151 +17,42 @@
       --warn: #f59e0b;
       --warn-dim: rgba(245, 158, 11, 0.15);
       --danger: #ef4444;
-      --danger-dim: rgba(239, 68, 68, 0.17);
+      --danger-dim: rgba(239, 68, 68, 0.18);
       --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px 14px 56px;
-      line-height: 1.4;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { background: var(--bg); color: var(--text); padding: 16px 14px 56px; line-height: 1.4; }
     .container { max-width: 560px; margin: 0 auto; }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, #00d4aa, #0ea5e9);
-      display: grid; place-items: center;
-      font-weight: 900; font-size: 15px; color: #041014;
-      letter-spacing: -0.6px;
-    }
-    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .logo { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #00d4aa, #0ea5e9); display: grid; place-items: center; font-weight: 900; color: #041014; }
+    .brand h1 { font-size: 18px; font-weight: 800; }
     .brand p { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    .reset-btn {
-      background: transparent; border: 1px solid var(--border);
-      color: var(--muted); font-size: 12px; padding: 7px 11px;
-      border-radius: 9px; cursor: pointer; font-weight: 600;
-    }
-    .reset-btn:hover { color: var(--text); border-color: var(--muted); }
-
-    .banner {
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border: 1px solid transparent;
-    }
+    .reset-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 7px 11px; border-radius: 9px; cursor: pointer; font-weight: 600; }
+    .banner { border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; gap: 10px; border: 1px solid transparent; }
     .banner-ok { background: var(--accent-dim); color: var(--accent); border-color: rgba(0, 212, 170, 0.35); }
     .banner-warn { background: var(--warn-dim); color: var(--warn); border-color: rgba(245, 158, 11, 0.38); }
-    .banner-danger { background: var(--danger-dim); color: var(--danger); border-color: rgba(239, 68, 68, 0.48); }
-
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-    .lot-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .lot-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
-    .lot-value { font-size: 40px; font-weight: 900; letter-spacing: -1.2px; line-height: 1.02; }
-    .copy-btn {
-      background: var(--accent); color: #041014; border: none;
-      border-radius: 11px; padding: 13px 16px; font-size: 13px;
-      font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .copy-btn:active { transform: scale(0.96); }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .metric {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px;
-    }
-    .metric .k { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .banner-danger { background: var(--danger-dim); color: var(--danger); border-color: rgba(239, 68, 68, 0.5); }
+    .hero, .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+    .lot-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+    .lot-value { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
+    .copy-btn { background: var(--accent); color: #041014; border: none; border-radius: 10px; padding: 12px 16px; font-weight: 800; cursor: pointer; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .metric .k { font-size: 10px; color: var(--muted); text-transform: uppercase; }
     .metric .v { font-size: 16px; font-weight: 800; margin-top: 2px; }
     .metric .sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
-    .good { color: var(--accent); }
-    .warn { color: var(--warn); }
-    .bad { color: var(--danger); }
-
-    .bars { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
-    .bar-bg { height: 9px; background: #1c2638; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 0%; transition: width 0.2s ease, background 0.2s ease; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.65px; color: var(--muted); margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
-    .pill {
-      background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); font-size: 12px; font-weight: 700;
-      padding: 6px 10px; border-radius: 8px; cursor: pointer;
-    }
+    .good { color: var(--accent); } .warn { color: var(--warn); } .bad { color: var(--danger); }
+    .runway-box { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border); font-size: 12px; display: flex; justify-content: space-between; }
+    .card-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 10px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .pill { background: var(--card-2); border: 1px solid var(--border); color: var(--text); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
     .pill.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-    .field:last-child { margin-bottom: 0; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
     label { font-size: 11px; color: var(--muted); font-weight: 600; }
-    input, select {
-      background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 9px; padding: 10px 11px;
-      font-size: 14px; font-weight: 700; width: 100%; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .stress-note {
-      font-size: 11px; color: var(--muted); margin-top: 6px;
-      display: flex; justify-content: space-between;
-    }
-    .btn-secondary {
-      width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 10px; padding: 11px;
-      font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px;
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .footer-note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 10px; }
+    input, select { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 9px 10px; font-size: 13px; font-weight: 700; width: 100%; }
+    .btn-secondary { width: 100%; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 11px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -169,39 +60,36 @@
     <header>
       <div class="brand">
         <div class="logo">NB</div>
-        <div>
-          <h1>NetBuffer</h1>
-          <p>Universal Survival & Friction Engine</p>
-        </div>
+        <div><h1>NetBuffer</h1><p>Survival & Friction Engine</p></div>
       </div>
       <button class="reset-btn" id="resetBtn" type="button">Reset</button>
     </header>
 
     <div id="banner" class="banner banner-ok">
-      <span id="bannerText">READY — Within all survival limits</span>
+      <span id="bannerText">READY</span>
       <span id="tradeCountBadge">0 / 2 trades</span>
     </div>
 
     <div class="hero">
       <div class="lot-row">
         <div>
-          <div class="lot-label">Exact Lot Size (Stressed)</div>
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;">Exact Lot Size</div>
           <div class="lot-value" id="lotsOut">0.00</div>
-          <div style="font-size: 11px; color: var(--muted); margin-top: 3px;" id="lossOut">Net SL Loss: —</div>
+          <div style="font-size:11px;color:var(--muted);" id="lossOut">Net SL Loss: —</div>
         </div>
         <button class="copy-btn" id="copyLotsBtn" type="button">Copy Lots</button>
       </div>
 
-      <div class="metrics-grid">
+      <div class="grid-3">
         <div class="metric">
-          <div class="k">Real Net R:R</div>
-          <div class="v" id="netRROut">1 : 0.00</div>
+          <div class="k">Net R:R</div>
+          <div class="v" id="netRROut">1:0.00</div>
           <div class="sub" id="paperRRSub">Paper 1:2.00</div>
         </div>
         <div class="metric">
-          <div class="k">Net TP Payout</div>
+          <div class="k">Net TP</div>
           <div class="v good" id="netTPOut">—</div>
-          <div class="sub" id="frictionOut">Friction: —</div>
+          <div class="sub" id="feeShareOut">Fee share: —</div>
         </div>
         <div class="metric">
           <div class="k">Breakeven WR</div>
@@ -210,366 +98,177 @@
         </div>
       </div>
 
-      <div class="bars">
-        <div>
-          <div class="bar-head">
-            <span style="color: var(--muted);">Daily Cushion After SL</span>
-            <strong id="dailyRemainOut">—</strong>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" id="dailyBar"></div></div>
-        </div>
-        <div>
-          <div class="bar-head">
-            <span style="color: var(--muted);">Max Drawdown Cushion After SL</span>
-            <strong id="maxRemainOut">—</strong>
-          </div>
-          <div class="bar-bg"><div class="bar-fill" id="maxBar"></div></div>
-        </div>
+      <div class="runway-box">
+        <span style="color:var(--muted);">Session Runway (consecutive losses)</span>
+        <strong id="runwayOut">0 daily / 0 max</strong>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">
-        <span>1. Instrument & Execution Friction</span>
-        <span id="fxRateLabel" class="good">FX auto-scaled</span>
-      </div>
-
+      <div class="card-title">1. Instrument & Broker Overrides</div>
       <div class="pills" id="pairPills">
         <button class="pill active" data-pair="EURUSD" type="button">EUR/USD</button>
         <button class="pill" data-pair="USDJPY" type="button">USD/JPY</button>
         <button class="pill" data-pair="GBPUSD" type="button">GBP/USD</button>
         <button class="pill" data-pair="XAUUSD" type="button">XAU/USD</button>
       </div>
-
       <div class="grid-3">
-        <div class="field">
-          <label for="currency">Account CCY</label>
-          <select id="currency">
-            <option value="GBP">GBP (£)</option>
-            <option value="USD">USD ($)</option>
-            <option value="EUR">EUR (€)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="riskMode">Risk Mode</label>
-          <select id="riskMode">
-            <option value="percent">% Balance</option>
-            <option value="fixed">Fixed CCY</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="riskVal" id="riskLabel">Risk (%)</label>
-          <input id="riskVal" type="number" step="0.1" value="1" />
-        </div>
+        <div class="field"><label for="currency">Account CCY</label><select id="currency"><option value="GBP">GBP (£)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option></select></div>
+        <div class="field"><label for="riskMode">Risk Mode</label><select id="riskMode"><option value="percent">% Equity</option><option value="fixed">Fixed CCY</option></select></div>
+        <div class="field"><label for="riskVal">Risk Value</label><input id="riskVal" type="number" step="0.1" value="1" /></div>
       </div>
-
       <div class="grid-3">
-        <div class="field">
-          <label for="slPips">SL (Pips)</label>
-          <input id="slPips" type="number" step="0.1" value="10" />
-        </div>
-        <div class="field">
-          <label for="targetRR">Paper R:R</label>
-          <input id="targetRR" type="number" step="0.1" value="2" />
-        </div>
-        <div class="field">
-          <label for="commPerLot">Comm / Lot (RT)</label>
-          <input id="commPerLot" type="number" step="0.5" value="6" />
-        </div>
+        <div class="field"><label for="slPips">SL (Pips)</label><input id="slPips" type="number" step="0.1" value="10" /></div>
+        <div class="field"><label for="targetRR">Paper R:R</label><input id="targetRR" type="number" step="0.1" value="2" /></div>
+        <div class="field"><label for="commPerLot">Comm / Lot (RT)</label><input id="commPerLot" type="number" step="0.5" value="6" /></div>
       </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="spreadPips">Spread (Pips)</label>
-          <input id="spreadPips" type="number" step="0.1" value="0.6" />
-        </div>
-        <div class="field">
-          <label for="slippagePips">Slippage Stress (Pips)</label>
-          <select id="slippagePips">
-            <option value="0">0.0 pip (Ideal)</option>
-            <option value="0.5" selected>+0.5 pip (Normal)</option>
-            <option value="1.0">+1.0 pip (Fast)</option>
-            <option value="2.0">+2.0 pip (Spike)</option>
-          </select>
-        </div>
+      <div class="grid-3">
+        <div class="field"><label for="spreadPips">Spread (Pips)</label><input id="spreadPips" type="number" step="0.1" value="0.6" /></div>
+        <div class="field"><label for="slippagePips">Slippage (Pips)</label><input id="slippagePips" type="number" step="0.1" value="0.5" /></div>
+        <div class="field"><label for="pipOverride">Pip Val / Lot (Override)</label><input id="pipOverride" type="number" step="0.01" placeholder="Auto" /></div>
       </div>
-      <div class="stress-note">
-        <span id="effectiveStopNote">Effective stop: —</span>
-        <span id="worstCaseNote">Worst-case SL: —</span>
-      </div>
+      <div class="field"><label for="fxOverride">FX / Comm Scale Override (Optional)</label><input id="fxOverride" type="number" step="0.01" placeholder="Auto" /></div>
     </div>
 
     <div class="card">
-      <div class="card-title">
-        <span>2. Universal Drawdown Rules</span>
-        <span id="ddTypeLabel" style="color: var(--muted);">Static</span>
-      </div>
-
-      <div class="pills" id="rulePills">
-        <button class="pill active" data-daily="5" data-max="10" type="button">5% / 10%</button>
-        <button class="pill" data-daily="5" data-max="8" type="button">5% / 8%</button>
-        <button class="pill" data-daily="4" data-max="8" type="button">4% / 8%</button>
-        <button class="pill" data-daily="100" data-max="100" type="button">Personal (No Cap)</button>
-      </div>
-
+      <div class="card-title">2. Drawdown & Trade Caps</div>
       <div class="grid-3">
-        <div class="field">
-          <label for="initialBalance">Initial Size</label>
-          <input id="initialBalance" type="number" step="100" value="10000" />
-        </div>
-        <div class="field">
-          <label for="peakOrStart">High-Water / Start</label>
-          <input id="peakOrStart" type="number" step="50" value="10000" />
-        </div>
-        <div class="field">
-          <label for="currentEquity">Current Equity</label>
-          <input id="currentEquity" type="number" step="50" value="10000" />
-        </div>
+        <div class="field"><label for="initialBalance">Initial Size</label><input id="initialBalance" type="number" value="10000" /></div>
+        <div class="field"><label for="peakOrStart">High-Water</label><input id="peakOrStart" type="number" value="10000" /></div>
+        <div class="field"><label for="currentEquity">Current Equity</label><input id="currentEquity" type="number" value="10000" /></div>
       </div>
-
       <div class="grid-2">
-        <div class="field">
-          <label for="dailyLimitPct">Daily Loss Limit (%)</label>
-          <input id="dailyLimitPct" type="number" step="0.5" value="5" />
-        </div>
-        <div class="field">
-          <label for="maxLimitPct">Max Drawdown Limit (%)</label>
-          <input id="maxLimitPct" type="number" step="0.5" value="10" />
-        </div>
+        <div class="field"><label for="dailyLimitPct">Daily Loss (%)</label><input id="dailyLimitPct" type="number" step="0.5" value="5" /></div>
+        <div class="field"><label for="maxLimitPct">Max DD (%)</label><input id="maxLimitPct" type="number" step="0.5" value="10" /></div>
       </div>
-
       <div class="grid-3">
-        <div class="field">
-          <label for="ddMode">DD Calculation</label>
-          <select id="ddMode">
-            <option value="static">Static (Initial)</option>
-            <option value="trailing">Trailing (High-Water)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="tradesTaken">Trades Today</label>
-          <input id="tradesTaken" type="number" min="0" step="1" value="0" />
-        </div>
-        <div class="field">
-          <label for="maxTrades">Daily Trade Cap</label>
-          <input id="maxTrades" type="number" min="1" step="1" value="2" />
-        </div>
+        <div class="field"><label for="ddMode">DD Model</label><select id="ddMode"><option value="static">Static</option><option value="trailing">Trailing</option></select></div>
+        <div class="field"><label for="tradesTaken">Trades Today</label><input id="tradesTaken" type="number" min="0" value="0" /></div>
+        <div class="field"><label for="maxTrades">Daily Cap</label><input id="maxTrades" type="number" min="1" value="2" /></div>
       </div>
-
-      <button class="btn-secondary" id="copySummaryBtn" type="button">Copy Full Pre-Trade Snapshot</button>
+      <button class="btn-secondary" id="copySummaryBtn" type="button">Copy Trade Snapshot</button>
     </div>
-
-    <div class="footer-note">Auto-saved locally • Works for any account currency or drawdown model</div>
   </div>
 
   <script>
-    const SYMBOLS = { GBP: "£", USD: "$", EUR: "€" };
-
-    const PAIR_CFG = {
-      EURUSD: { usdPerPip: 10.0, spread: 0.6, comm: 6.0 },
-      USDJPY: { usdPerPip: 6.5,  spread: 0.8, comm: 6.0 },
-      GBPUSD: { usdPerPip: 10.0, spread: 0.9, comm: 6.0 },
-      XAUUSD: { usdPerPip: 10.0, spread: 1.8, comm: 6.0 }
+    const SYM = { GBP: "£", USD: "$", EUR: "€" };
+    const PAIRS = {
+      EURUSD: { usdPip: 10.0, spread: 0.6, comm: 6.0 },
+      USDJPY: { usdPip: 6.5,  spread: 0.8, comm: 6.0 },
+      GBPUSD: { usdPip: 10.0, spread: 0.9, comm: 6.0 },
+      XAUUSD: { usdPip: 10.0, spread: 1.8, comm: 6.0 }
     };
-
-    const CCY_PER_USD = { USD: 1.0, GBP: 0.79, EUR: 0.92 };
-
-    const STORAGE_KEY = "netbuffer_universal_v1";
-    const FIELD_IDS = [
-      "currency", "riskMode", "riskVal", "slPips", "targetRR",
-      "commPerLot", "spreadPips", "slippagePips", "initialBalance",
-      "peakOrStart", "currentEquity", "dailyLimitPct", "maxLimitPct",
-      "ddMode", "tradesTaken", "maxTrades"
+    const FX_DEFAULT = { USD: 1.0, GBP: 0.79, EUR: 0.92 };
+    const KEY = "netbuffer_v3_state";
+    const IDS = [
+      "currency","riskMode","riskVal","slPips","targetRR","commPerLot","spreadPips",
+      "slippagePips","pipOverride","fxOverride","initialBalance","peakOrStart",
+      "currentEquity","dailyLimitPct","maxLimitPct","ddMode","tradesTaken","maxTrades"
     ];
+    let pair = "EURUSD";
 
-    let activePair = "EURUSD";
+    const num = (id, fallback = 0) => {
+      const v = parseFloat(document.getElementById(id).value);
+      return Number.isFinite(v) ? v : fallback;
+    };
 
     function load() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(KEY);
         if (!raw) return;
-        const s = JSON.parse(raw);
-        if (s.activePair && PAIR_CFG[s.activePair]) activePair = s.activePair;
-        FIELD_IDS.forEach(id => {
-          if (s[id] !== undefined) document.getElementById(id).value = s[id];
-        });
+        const d = JSON.parse(raw);
+        if (d.pair && PAIRS[d.pair]) pair = d.pair;
+        IDS.forEach(id => { if (d[id] !== undefined) document.getElementById(id).value = d[id]; });
       } catch (_) {}
     }
 
     function save() {
-      const s = { activePair };
-      FIELD_IDS.forEach(id => s[id] = document.getElementById(id).value);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_) {}
+      const d = { pair };
+      IDS.forEach(id => d[id] = document.getElementById(id).value);
+      try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (_) {}
     }
 
-    function syncPills() {
-      document.querySelectorAll("#pairPills .pill").forEach(b => {
-        b.classList.toggle("active", b.dataset.pair === activePair);
-      });
-    }
-
-    function compute() {
+    function calc() {
       const ccy = document.getElementById("currency").value;
-      const sym = SYMBOLS[ccy] || "$";
-      const riskMode = document.getElementById("riskMode").value;
-      const riskVal = Math.max(0, parseFloat(document.getElementById("riskVal").value) || 0);
-      const slPips = Math.max(0.1, parseFloat(document.getElementById("slPips").value) || 0.1);
-      const targetRR = Math.max(0.1, parseFloat(document.getElementById("targetRR").value) || 0.1);
-      const commPerLot = Math.max(0, parseFloat(document.getElementById("commPerLot").value) || 0);
-      const spreadPips = Math.max(0, parseFloat(document.getElementById("spreadPips").value) || 0);
-      const slipPips = Math.max(0, parseFloat(document.getElementById("slippagePips").value) || 0);
+      const sym = SYM[ccy] || "$";
+      const fx = num("fxOverride") > 0 ? num("fxOverride") : (FX_DEFAULT[ccy] || 1);
+      const pipVal = num("pipOverride") > 0 ? num("pipOverride") : PAIRS[pair].usdPip * fx;
+      const comm = Math.max(0, num("commPerLot")) * fx;
+      const spread = Math.max(0, num("spreadPips"));
+      const slip = Math.max(0, num("slippagePips"));
+      const sl = Math.max(0.1, num("slPips", 10));
+      const rr = Math.max(0.1, num("targetRR", 2));
 
-      const initialBal = Math.max(1, parseFloat(document.getElementById("initialBalance").value) || 1);
-      const peakOrStart = Math.max(initialBal, parseFloat(document.getElementById("peakOrStart").value) || initialBal);
-      const equity = parseFloat(document.getElementById("currentEquity").value) || initialBal;
-      const dailyPct = Math.max(0.1, parseFloat(document.getElementById("dailyLimitPct").value) || 5);
-      const maxPct = Math.max(0.1, parseFloat(document.getElementById("maxLimitPct").value) || 10);
-      const ddMode = document.getElementById("ddMode").value;
-      const tradesTaken = Math.max(0, parseInt(document.getElementById("tradesTaken").value, 10) || 0);
-      const maxTrades = Math.max(1, parseInt(document.getElementById("maxTrades").value, 10) || 2);
+      const initBal = Math.max(1, num("initialBalance", 10000));
+      const peak = Math.max(initBal, num("peakOrStart", initBal));
+      const eq = Math.max(0.01, num("currentEquity", initBal));
+      const riskTarget = document.getElementById("riskMode").value === "percent"
+        ? eq * (Math.max(0, num("riskVal")) / 100)
+        : Math.max(0, num("riskVal"));
 
-      document.getElementById("riskLabel").textContent = riskMode === "percent" ? "Risk (%)" : `Risk (${sym})`;
-      document.getElementById("ddTypeLabel").textContent = ddMode === "trailing" ? "Trailing" : "Static";
+      const costPerLot = (sl + spread + slip) * pipVal + comm;
+      const lots = costPerLot > 0 ? Math.max(0, Math.floor((riskTarget / costPerLot) * 100) / 100) : 0;
 
-      const scale = CCY_PER_USD[ccy] || 1;
-      const pipValInAcctCcy = PAIR_CFG[activePair].usdPerPip * scale;
-      const commInAcctCcy = commPerLot * scale;
-
-      const effectiveStopPips = slPips + slipPips;
-      const frictionPips = spreadPips + slipPips;
-
-      const targetRisk = riskMode === "percent" ? equity * (riskVal / 100) : riskVal;
-      const costPerLot = (effectiveStopPips * pipValInAcctCcy) + (spreadPips * pipValInAcctCcy) + commInAcctCcy;
-      const rawLots = costPerLot > 0 ? targetRisk / costPerLot : 0;
-      const lots = Math.floor(rawLots * 100) / 100;
-
-      const slLoss = (effectiveStopPips * pipValInAcctCcy + spreadPips * pipValInAcctCcy + commInAcctCcy) * lots;
-      const frictionCost = (frictionPips * pipValInAcctCcy + commInAcctCcy) * lots;
-      const grossTP = slPips * pipValInAcctCcy * lots * targetRR;
-      const netTP = Math.max(0, grossTP - frictionCost);
-
+      const slLoss = lots * costPerLot;
+      const friction = lots * ((spread + slip) * pipVal + comm);
+      const grossTP = lots * sl * pipVal * rr;
+      const netTP = Math.max(0, grossTP - friction);
       const netRR = slLoss > 0 ? netTP / slLoss : 0;
-      const paperWR = (1 / (1 + targetRR)) * 100;
+      const feeShare = grossTP > 0 ? (friction / grossTP) * 100 : 100;
       const netWR = netRR > 0 ? (1 / (1 + netRR)) * 100 : 100;
+      const paperWR = (1 / (1 + rr)) * 100;
 
-      const dailyBudget = equity * (dailyPct / 100);
-      const dailyAfter = Math.max(0, dailyBudget - slLoss);
+      const dailyBudget = eq * (Math.max(0.1, num("dailyLimitPct", 5)) / 100);
+      const maxBase = document.getElementById("ddMode").value === "trailing" ? peak : initBal;
+      const maxFloor = maxBase * (1 - Math.max(0.1, num("maxLimitPct", 10)) / 100);
+      const maxBuffer = Math.max(0, eq - maxFloor);
 
-      const maxBase = ddMode === "trailing" ? peakOrStart : initialBal;
-      const maxFloor = maxBase * (1 - maxPct / 100);
-      const maxBufferBefore = Math.max(0, equity - maxFloor);
-      const maxAfter = Math.max(0, maxBufferBefore - slLoss);
+      const dailyRunway = slLoss > 0 ? Math.floor(dailyBudget / slLoss) : 0;
+      const maxRunway = slLoss > 0 ? Math.floor(maxBuffer / slLoss) : 0;
 
-      document.getElementById("fxRateLabel").textContent = `${ccy} scaled • ${pipValInAcctCcy.toFixed(2)}/pip`;
+      const trades = Math.max(0, Math.floor(num("tradesTaken")));
+      const cap = Math.max(1, Math.floor(num("maxTrades", 2)));
+
       document.getElementById("lotsOut").textContent = lots.toFixed(2);
-      document.getElementById("lossOut").textContent = `Stressed SL Loss: -${sym}${slLoss.toFixed(2)}`;
-
-      const rrEl = document.getElementById("netRROut");
-      rrEl.textContent = `1 : ${netRR.toFixed(2)}`;
-      rrEl.className = "v " + (netRR >= targetRR * 0.85 ? "good" : netRR >= targetRR * 0.7 ? "warn" : "bad");
-      document.getElementById("paperRRSub").textContent = `Paper 1:${targetRR.toFixed(2)}`;
-
+      document.getElementById("lossOut").textContent = `Net SL Loss: -${sym}${slLoss.toFixed(2)}`;
+      document.getElementById("netRROut").textContent = `1:${netRR.toFixed(2)}`;
+      document.getElementById("paperRRSub").textContent = `Paper 1:${rr.toFixed(2)}`;
       document.getElementById("netTPOut").textContent = `+${sym}${netTP.toFixed(2)}`;
-      document.getElementById("frictionOut").textContent = `Friction: -${sym}${frictionCost.toFixed(2)}`;
-
-      const beEl = document.getElementById("beWROut");
-      beEl.textContent = `${netWR.toFixed(1)}%`;
-      beEl.className = "v " + (netWR - paperWR <= 3 ? "good" : netWR - paperWR <= 6 ? "warn" : "bad");
+      document.getElementById("feeShareOut").textContent = `Fee share: ${feeShare.toFixed(0)}%`;
+      document.getElementById("beWROut").textContent = `${netWR.toFixed(1)}%`;
       document.getElementById("paperWRSub").textContent = `Paper ${paperWR.toFixed(1)}%`;
-
-      document.getElementById("effectiveStopNote").textContent = `Effective stop: ${effectiveStopPips.toFixed(1)} pips`;
-      document.getElementById("worstCaseNote").textContent = `Risk target: ${sym}${targetRisk.toFixed(2)}`;
-
-      const dailyPctLeft = dailyBudget > 0 ? Math.min(100, (dailyAfter / dailyBudget) * 100) : 0;
-      const maxInitBudget = maxBase * (maxPct / 100);
-      const maxPctLeft = maxInitBudget > 0 ? Math.min(100, (maxAfter / maxInitBudget) * 100) : 0;
-
-      document.getElementById("dailyRemainOut").textContent = `${sym}${dailyAfter.toFixed(2)} (${dailyPctLeft.toFixed(0)}%)`;
-      document.getElementById("maxRemainOut").textContent = `${sym}${maxAfter.toFixed(2)} (${maxPctLeft.toFixed(0)}%)`;
-
-      const dBar = document.getElementById("dailyBar");
-      const mBar = document.getElementById("maxBar");
-      dBar.style.width = `${dailyPctLeft}%`;
-      mBar.style.width = `${maxPctLeft}%`;
-      dBar.style.background = dailyPctLeft < 30 ? "var(--danger)" : dailyPctLeft < 55 ? "var(--warn)" : "var(--accent)";
-      mBar.style.background = maxPctLeft < 30 ? "var(--danger)" : maxPctLeft < 55 ? "var(--warn)" : "var(--accent)";
+      document.getElementById("runwayOut").textContent = `${dailyRunway} daily / ${maxRunway} max`;
+      document.getElementById("tradeCountBadge").textContent = `${trades} / ${cap} trades`;
 
       const banner = document.getElementById("banner");
       const text = document.getElementById("bannerText");
-      document.getElementById("tradeCountBadge").textContent = `${tradesTaken} / ${maxTrades} trades`;
-
-      const dailyBurnRatio = dailyBudget > 0 ? slLoss / dailyBudget : 0;
-      const maxBurnRatio = maxBufferBefore > 0 ? slLoss / maxBufferBefore : 1;
-
-      if (tradesTaken >= maxTrades) {
-        banner.className = "banner banner-danger";
-        text.textContent = "BLOCKED — Daily trade cap reached";
-      } else if (slLoss >= dailyBudget || slLoss >= maxBufferBefore) {
-        banner.className = "banner banner-danger";
-        text.textContent = "BLOCKED — SL breaches drawdown floor";
-      } else if (dailyBurnRatio > 0.35 || maxBurnRatio > 0.25) {
-        banner.className = "banner banner-warn";
-        text.textContent = "CAUTION — Heavy cushion consumption";
+      if (trades >= cap) {
+        banner.className = "banner banner-danger"; text.textContent = "BLOCKED — Trade cap hit";
+      } else if (feeShare > 30 || netRR < 1 || lots === 0) {
+        banner.className = "banner banner-danger"; text.textContent = "UNVIABLE — Friction kills edge";
+      } else if (dailyRunway <= 2 || maxRunway <= 3) {
+        banner.className = "banner banner-warn"; text.textContent = "CAUTION — Thin session runway";
       } else {
-        banner.className = "banner banner-ok";
-        text.textContent = "READY — Within all survival limits";
+        banner.className = "banner banner-ok"; text.textContent = "READY — Survival checks passed";
       }
-
       save();
-      return { sym, lots, netRR, targetRR, netTP, slLoss, frictionCost, netWR, dailyAfter, maxAfter };
     }
 
-    FIELD_IDS.forEach(id => document.getElementById(id).addEventListener("input", compute));
-
-    document.querySelectorAll("#pairPills .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activePair = btn.dataset.pair;
-        document.getElementById("spreadPips").value = PAIR_CFG[activePair].spread;
-        document.getElementById("commPerLot").value = PAIR_CFG[activePair].comm;
-        syncPills();
-        compute();
-      });
+    IDS.forEach(id => document.getElementById(id).addEventListener("input", calc));
+    document.querySelectorAll("#pairPills .pill").forEach(btn => btn.addEventListener("click", () => {
+      pair = btn.dataset.pair;
+      document.querySelectorAll("#pairPills .pill").forEach(b => b.classList.toggle("active", b.dataset.pair === pair));
+      document.getElementById("spreadPips").value = PAIRS[pair].spread;
+      document.getElementById("commPerLot").value = PAIRS[pair].comm;
+      calc();
+    }));
+    document.getElementById("copyLotsBtn").addEventListener("click", () => navigator.clipboard?.writeText(document.getElementById("lotsOut").textContent));
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
+      const snap = `NetBuffer ${pair} | Lots ${document.getElementById("lotsOut").textContent} | ${document.getElementById("netRROut").textContent} | Runway ${document.getElementById("runwayOut").textContent}`;
+      navigator.clipboard?.writeText(snap);
     });
-
-    document.querySelectorAll("#rulePills .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#rulePills .pill").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("dailyLimitPct").value = btn.dataset.daily;
-        document.getElementById("maxLimitPct").value = btn.dataset.max;
-        compute();
-      });
-    });
-
-    document.getElementById("copyLotsBtn").addEventListener("click", function () {
-      navigator.clipboard?.writeText(document.getElementById("lotsOut").textContent);
-      this.textContent = "Copied!";
-      setTimeout(() => (this.textContent = "Copy Lots"), 1200);
-    });
-
-    document.getElementById("copySummaryBtn").addEventListener("click", function () {
-      const r = compute();
-      const out = [
-        `NetBuffer | ${activePair}`,
-        `Lots: ${r.lots.toFixed(2)}`,
-        `Net R:R: 1:${r.netRR.toFixed(2)} (Paper 1:${r.targetRR.toFixed(2)})`,
-        `Net TP: +${r.sym}${r.netTP.toFixed(2)} | Stressed SL: -${r.sym}${r.slLoss.toFixed(2)}`,
-        `Friction: -${r.sym}${r.frictionCost.toFixed(2)} | BE WR: ${r.netWR.toFixed(1)}%`,
-        `Cushions Left: Daily ${r.sym}${r.dailyAfter.toFixed(2)} | Max ${r.sym}${r.maxAfter.toFixed(2)}`
-      ].join("\n");
-      navigator.clipboard?.writeText(out);
-      this.textContent = "Snapshot Copied!";
-      setTimeout(() => (this.textContent = "Copy Full Pre-Trade Snapshot"), 1400);
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
-    });
-
-    load();
-    syncPills();
-    compute();
+    document.getElementById("resetBtn").addEventListener("click", () => { localStorage.removeItem(KEY); location.reload(); });
+    load(); calc();
   </script>
 </body>
 </html>
